@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Satria Elektronik</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background-color: #eaf4ff;
+      color: #222;
+    }
+
+    header {
+      background-color: #1e88e5;
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      font-size: 32px;
+      margin-bottom: 5px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #1565c0;
+      padding: 10px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 10px 18px;
+      margin: 5px;
+      background-color: #1976d2;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background-color: #0d47a1;
+    }
+
+    main {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding: 30px;
+    }
+
+    .tentang {
+      flex: 1 1 60%;
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+
+    .kategori {
+      flex: 1 1 30%;
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-left: 20px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    }
+
+    .produk {
+      width: 100%;
+    }
+
+    .produk h2 {
+      text-align: center;
+      color: #1565c0;
+      margin-bottom: 20px;
+    }
+
+    .produk-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .card {
+      background-color: white;
+      width: 220px;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 8px;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .card h3 {
+      color: #1565c0;
+      font-size: 18px;
+    }
+
+    .card button {
+      background-color: #1565c0;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 15px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .card button:hover {
+      background-color: #0d47a1;
+    }
+
+    .detail-produk {
+      background-color: #ffffff;
+      margin: 40px auto;
+      width: 80%;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+      display: none;
+    }
+
+    .detail-produk h3 {
+      color: #1565c0;
+    }
+
+    .promo {
+      background-color: #bbdefb;
+      padding: 30px;
+      margin-top: 40px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .video {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .video h2 {
+      color: #1565c0;
+    }
+
+    .video video {
+      border-radius: 10px;
+      margin-top: 10px;
+      width: 80%;
+      max-width: 600px;
+    }
+
+    .form {
+      background-color: white;
+      padding: 25px;
+      width: 80%;
+      margin: 30px auto;
+      border-radius: 10px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    }
+
+    .form h3 {
+      color: #1565c0;
+      margin-bottom: 15px;
+    }
+
+    .form label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .form input, .form textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+      font-family: 'Poppins';
+    }
+
+    .form button {
+      background-color: #1565c0;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .form button:hover {
+      background-color: #0d47a1;
+    }
+
+    #kontak {
+      background-color: #bbdefb;
+      padding: 30px;
+      text-align: center;
+      border-radius: 10px;
+      margin: 40px auto;
+      width: 80%;
+    }
+
+    #kontak h2 {
+      color: #1565c0;
+    }
+
+    #kontak a {
+      display: inline-block;
+      background-color: #1565c0;
+      color: white;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+
+    #kontak a:hover {
+      background-color: #0d47a1;
+    }
+
+    footer {
+      background-color: #1565c0;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+
+    .tutup-btn {
+      background-color: #e53935;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    .tutup-btn:hover {
+      background-color: #b71c1c;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Satria Elektronik</h1>
+    <p>Katalog Produk Elektronik Terbaru & Terpercaya</p>
+  </header>
+
+  <nav>
+    <a href="#beranda">Beranda</a>
+    <a href="#produk">Produk</a>
+    <a href="#promo">Promo</a>
+    <a href="#tentang">Tentang Kami</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+
+  <main id="beranda">
+    <section class="tentang" id="tentang">
+      <h2>Tentang Kami</h2>
+      <p><strong>Satria Elektronik</strong> adalah toko elektronik terpercaya di <strong>Tegalsari Timur 6, Semarang</strong>. Kami menyediakan berbagai produk elektronik mulai dari laptop, komputer rakitan, hingga aksesoris pendukung seperti keyboard, mouse, dan monitor.  
+      <br><br>
+      Sejak berdiri, kami berkomitmen memberikan produk <strong>berkualitas tinggi</strong> dengan harga kompetitif serta pelayanan ramah dan profesional. Setiap produk kami dipilih dengan teliti untuk memastikan kepuasan pelanggan, baik individu maupun perusahaan.  
+      <br><br>
+      Dengan pengalaman bertahun-tahun di bidang elektronik, <strong>Satria Elektronik</strong> terus berinovasi agar selalu menjadi pilihan utama masyarakat yang menginginkan perangkat elektronik terbaik untuk kerja, belajar, maupun hiburan.</p>
+    </section>
+
+    <aside class="kategori">
+      <h3>Kategori</h3>
+      <ul>
+        <li>Laptop</li>
+        <li>Komputer</li>
+        <li>Keyboard</li>
+        <li>Mouse</li>
+        <li>Monitor</li>
+        <li>Aksesoris</li>
+      </ul>
+    </aside>
+
+    <section class="produk" id="produk">
+      <h2>Katalog Produk</h2>
+      <div class="produk-container">
+        <div class="card">
+          <img src="asset/laptop.jpg" alt="Laptop">
+          <h3>Laptop Lenovo ThinkBook</h3>
+          <p>Laptop modern dengan performa tinggi untuk kerja dan belajar.</p>
+          <button onclick="showDetail('laptop')">Detail</button>
+        </div>
+
+        <div class="card">
+          <img src="asset/keyboard.jpg" alt="Keyboard">
+          <h3>Keyboard RGB Mechanical</h3>
+          <p>Keyboard gaming dengan pencahayaan RGB dan switch tactile responsif.</p>
+          <button onclick="showDetail('keyboard')">Detail</button>
+        </div>
+
+        <div class="card">
+          <img src="asset/mouse.jpg" alt="Mouse">
+          <h3>Mouse Wireless Logitech</h3>
+          <p>Mouse ergonomis tanpa kabel dengan konektivitas stabil.</p>
+          <button onclick="showDetail('mouse')">Detail</button>
+        </div>
+
+        <div class="card">
+          <img src="asset/monitor.jpg" alt="Monitor">
+          <h3>Monitor Samsung 24” LED</h3>
+          <p>Monitor Full HD dengan tampilan jernih dan warna tajam.</p>
+          <button onclick="showDetail('monitor')">Detail</button>
+        </div>
+
+        <div class="card">
+          <img src="asset/cpu.jpg" alt="Komputer">
+          <h3>PC Rakitan Intel i7</h3>
+          <p>Komputer performa tinggi untuk editing dan gaming.</p>
+          <button onclick="showDetail('komputer')">Detail</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="detail-produk" class="detail-produk">
+      <h3 id="nama-produk"></h3>
+      <p id="deskripsi-produk"></p>
+      <button class="tutup-btn" onclick="tutupDetail()">Tutup</button>
+    </section>
+
+    <section id="promo" class="promo">
+      <h2>Promo Spesial</h2>
+      <p>Dapatkan diskon hingga <strong>30%</strong> untuk pembelian produk laptop dan komputer bulan ini! Kunjungi toko kami di Tegalsari Timur 6, Semarang atau hubungi admin kami untuk pemesanan online.</p>
+    </section>
+
+    <section id="video" class="video">
+      <h2>Video Toko Kami</h2>
+      <p>Tonton sekilas suasana dan layanan terbaik dari Satria Elektronik.</p>
+      <video controls>
+        <source src="asset/video-toko.mp4" type="video/mp4">
+        Browser Anda tidak mendukung pemutaran video.
+      </video>
+    </section>
+
+    <section class="form">
+      <h3>Punya Pertanyaan?</h3>
+      <form>
+        <label for="nama">Nama:</label>
+        <input type="text" id="nama" placeholder="Masukkan nama Anda" required>
+        <label for="pesan">Pertanyaan:</label>
+        <textarea id="pesan" rows="4" placeholder="Tulis pertanyaan Anda di sini..." required></textarea>
+        <button type="submit">Kirim</button>
+      </form>
+    </section>
+
+    <section id="kontak">
+      <h2>Hubungi Kami</h2>
+      <p>Ingin pesan atau konsultasi produk? Klik tombol di bawah untuk menghubungi admin kami langsung.</p>
+      <a href="https://wa.me/6282135333321" target="_blank">Hubungi Ady Satria Nugraha</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Satria Elektronik | Tegalsari Timur 6, Semarang</p>
+  </footer>
+
+  <script>
+    function showDetail(produk) {
+      const namaProduk = document.getElementById("nama-produk");
+      const deskripsi = document.getElementById("deskripsi-produk");
+      const detailBox = document.getElementById("detail-produk");
+
+      let data = {
+        laptop: {
+          nama: "Laptop Lenovo ThinkBook",
+          deskripsi:
+            "Laptop Lenovo ThinkBook dilengkapi prosesor Intel Core i7, RAM 16GB, dan SSD 512GB. Desain tipis dan modern menjadikannya ideal untuk kerja profesional, belajar, atau hiburan."
+        },
+        keyboard: {
+          nama: "Keyboard RGB Mechanical",
+          deskripsi:
+            "Keyboard mechanical dengan pencahayaan RGB yang bisa diatur dan switch tactile yang responsif. Memberikan kenyamanan maksimal saat bermain game atau mengetik."
+        },
+        mouse: {
+          nama: "Mouse Wireless Logitech",
+          deskripsi:
+            "Mouse wireless Logitech memiliki desain ergonomis dan daya tahan baterai hingga 18 bulan. Koneksi stabil tanpa lag, cocok untuk penggunaan kantor maupun gaming ringan."
+        },
+        monitor: {
+          nama: "Monitor Samsung 24” LED",
+          deskripsi:
+            "Monitor Full HD 24 inci dengan teknologi IPS untuk tampilan jernih dan warna tajam. Cocok digunakan untuk desain grafis, pekerjaan kantor, atau menonton film."
+        },
+        komputer: {
+          nama: "PC Rakitan Intel i7",
+          deskripsi:
+            "PC rakitan dengan prosesor Intel i7, RAM 32GB, SSD 1TB, dan VGA RTX 3060. Performa tinggi untuk kebutuhan gaming, desain, maupun editing profesional."
+        }
+      };
+
+      namaProduk.innerText = data[produk].nama;
+      deskripsi.innerText = data[produk].deskripsi;
+      detailBox.style.display = "block";
+      detailBox.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function tutupDetail() {
+      document.getElementById("detail-produk").style.display = "none";
+    }
+  </script>
+</body>
+</html>
